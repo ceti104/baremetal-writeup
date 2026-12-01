@@ -1,0 +1,9 @@
+# Nmap 7.99 scan initiated Sat Nov 28 14:51:39 2026 as: /usr/lib/nmap/nmap -sS -p- --open -n -Pn --reason -oA evidencias/nmap/01-tcp 172.17.0.2
+Nmap scan report for 172.17.0.2
+Host is up, received arp-response (0.0000050s latency).
+Not shown: 65534 closed tcp ports (reset)
+PORT   STATE SERVICE REASON
+80/tcp open  http    syn-ack ttl 64
+MAC Address: 6E:98:44:E9:1D:7C (Unknown)
+
+# Nmap done at Sat Nov 28 14:51:40 2026 -- 1 IP address (1 host up) scanned in 0.79 seconds

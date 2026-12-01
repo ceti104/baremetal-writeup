@@ -1,0 +1,3 @@
+5aec20dbc8815b266efeabe45732a8d9242e8f892efd5c50d19a5acd68dcc820  origen/Baremetal.zip
+f7fc9f938ec50b56309610b1765a9b13d8ae5c4e746dc11729d24382afa65e44  origen/baremetal.tar
+2fda4e770545c258cc62cee0c45a42b0e4993efe598716886657721dbf8db878  origen/auto_deploy.sh

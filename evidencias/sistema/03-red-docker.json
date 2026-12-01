@@ -1,0 +1,56 @@
+[
+    {
+        "Name": "bridge",
+        "Id": "3a5838d275020ebd47c02606e6aa3865cff279f90f0df93a38ddedf670fbb883",
+        "Created": "2026-11-28T14:31:55.091806361-05:00",
+        "Scope": "local",
+        "Driver": "bridge",
+        "EnableIPv4": true,
+        "EnableIPv6": false,
+        "IPAM": {
+            "Driver": "default",
+            "Options": null,
+            "Config": [
+                {
+                    "Subnet": "172.17.0.0/16",
+                    "Gateway": "172.17.0.1"
+                }
+            ]
+        },
+        "Internal": false,
+        "Attachable": false,
+        "Ingress": false,
+        "ConfigFrom": {
+            "Network": ""
+        },
+        "ConfigOnly": false,
+        "Options": {
+            "com.docker.network.bridge.default_bridge": "true",
+            "com.docker.network.bridge.enable_icc": "true",
+            "com.docker.network.bridge.enable_ip_masquerade": "true",
+            "com.docker.network.bridge.host_binding_ipv4": "0.0.0.0",
+            "com.docker.network.bridge.name": "docker0",
+            "com.docker.network.driver.mtu": "1500"
+        },
+        "Labels": {},
+        "Containers": {
+            "3d9773eba9d976d86f4d7e920a2a2d02f7f85f1e15c92ff0de1d04aa43512edc": {
+                "Name": "baremetal_container",
+                "EndpointID": "31417b48afa2010fffe3e10fe33aaaf1602c955d3eb3099bcace50c08cbe6db9",
+                "MacAddress": "6e:98:44:e9:1d:7c",
+                "IPv4Address": "172.17.0.2/16",
+                "IPv6Address": ""
+            }
+        },
+        "Status": {
+            "IPAM": {
+                "Subnets": {
+                    "172.17.0.0/16": {
+                        "IPsInUse": 4,
+                        "DynamicIPsAvailable": 65532
+                    }
+                }
+            }
+        }
+    }
+]

@@ -1,0 +1,1 @@
+Nombre=/baremetal_container Imagen=baremetal Estado=running

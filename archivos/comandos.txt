@@ -1,0 +1,123 @@
+REGISTRO DE COMANDOS ACREDITADOS — BAREMETAL, PRÁCTICA 02
+28/11/2026 — reconstruido de capturas y archivos originales; no es un script ejecutable.
+Las órdenes repetidas se agrupan; los comentarios indican fuente y contexto.
+No se inventan órdenes no visibles. Se reservan credenciales, material criptográfico
+ y detalles operativos de la recuperación de credenciales y modificación de arranque.
+
+[P-01 | C01–C02 | Kali]
+cat /etc/os-release
+uname -m
+hostname
+whoami
+echo "$SHELL"
+ip -br addr
+ip route
+df -h
+date -Is
+
+[P-02 | C03–C12 | Kali]
+command -v docker nmap ipmitool curl unzip sha256sum
+sudo apt install ipmitool
+# C06–C07: se configuró el repositorio Docker CE para Debian trixie y su clave.
+# No se transcribe la línea de repositorio completa porque no se ve íntegra en la revisión.
+curl -fsSL https://download.docker.com/linux/debian/gpg | sudo gpg --dearmor -o /etc/apt/keyrings/docker.gpg
+sudo apt update
+sudo apt install docker-ce docker-ce-cli containerd.io
+sudo systemctl enable --now docker
+sudo systemctl is-active docker
+sudo docker context use default
+sudo docker version
+sudo docker info --format 'Nombre={{.Name}} | SO={{.OperatingSystem}}'
+nmap --version
+ipmitool -V
+curl --version
+sudo docker ps -a
+sudo docker images
+sudo docker network ls
+
+[P-03 | C13–C15 | Kali]
+mkdir -p ~/HackEtiLabs/docker/practica-02-baremetal
+cd ~/HackEtiLabs/docker/practica-02-baremetal
+mkdir -p origen imagen archivos
+mkdir -p evidencias/{nmap,web,ipmi,arranque,capturas,sistema}
+touch README.md
+touch archivos/comandos.txt
+cp ~/Downloads/Baremetal.zip origen/
+unzip -t origen/Baremetal.zip
+unzip -l origen/Baremetal.zip
+unzip origen/Baremetal.zip -d origen/
+ls -lh origen/
+sha256sum origen/Baremetal.zip origen/baremetal.tar origen/auto_deploy.sh | tee archivos/SHA256SUMS.txt
+bash -n origen/auto_deploy.sh
+
+[P-04 | C16 | Kali, terminal de despliegue]
+cd ~/HackEtiLabs/docker/practica-02-baremetal/origen
+sudo bash auto_deploy.sh baremetal.tar
+
+[P-05 | C17–C19 | Kali, segunda terminal]
+cd ~/HackEtiLabs/docker/practica-02-baremetal
+sudo docker ps -a
+sudo docker images
+sudo docker network ls
+IP_OBJETIVO=$(sudo docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' baremetal_container)
+echo "$IP_OBJETIVO"
+sudo docker inspect --format 'Nombre={{.Name}} Imagen={{.Config.Image}} Estado={{.State.Status}}' baremetal_container | tee evidencias/sistema/01-contenedor.txt
+echo "$IP_OBJETIVO" | tee evidencias/sistema/02-ip-objetivo.txt
+sudo docker network inspect bridge > evidencias/sistema/03-red-docker.json
+sudo docker port baremetal_container
+ip route get "$IP_OBJETIVO"
+
+[P-06 | C20, E-04 y E-05 | Kali]
+test -n "$IP_OBJETIVO" && sudo nmap -sS -p- --open -n -Pn --reason -oA evidencias/nmap/01-tcp "$IP_OBJETIVO"
+test -n "$IP_OBJETIVO" && sudo nmap -sV -p 80 -n -Pn --reason -oA evidencias/nmap/02-servicios-tcp "$IP_OBJETIVO"
+# Los registros Nmap confirman 172.17.0.2 como objetivo real de ambas órdenes.
+
+[P-07 | C21–C26, E-08 y E-09 | Kali]
+# Firefox: acceso manual a http://172.17.0.2/; no se acredita un comando de lanzamiento.
+curl -I --max-time 10 "http://$IP_OBJETIVO/" | tee evidencias/web/01-cabeceras-http.txt
+curl --max-time 10 "http://$IP_OBJETIVO/" -o evidencias/web/02-pagina-principal.html
+
+[P-08 | C27, E-06 y E-07 | Kali]
+test -n "$IP_OBJETIVO" && sudo nmap -sU -p 623 -n -Pn --reason -oA evidencias/nmap/03-udp "$IP_OBJETIVO"
+nmap --script-help ipmi-version
+test -n "$IP_OBJETIVO" && sudo nmap -sU -p 623 -n -Pn --script ipmi-version -oA evidencias/nmap/04-ipmi-version "$IP_OBJETIVO"
+
+[P-09 | C23–C24 | Firefox]
+# Consulta del contenido educativo local sobre RAKP/CVE-2013-4786.
+
+[P-10 | C28–C32 | Kali, terminales de reconocimiento y captura]
+# C28 acredita la ejecución de las mismas órdenes de identificación de P-08 a las 18:18 −05:00, en una sesión posterior. C29 acredita la captura y lectura del PCAP actualizado. Los registros Nmap de P-08 se conservan de la sesión inicial.
+cd ~/HackEtiLabs/docker/practica-02-baremetal
+IP_OBJETIVO=$(sudo docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' baremetal_container)
+sudo tcpdump -i docker0 -nn "host $IP_OBJETIVO and udp port 623" -w evidencias/ipmi/01-identificacion-ipmi.pcap
+# Ctrl+C en tcpdump; 14 paquetes capturados, 14 recibidos por el filtro y 0 descartados por el kernel.
+sudo tcpdump -nn -r evidencias/ipmi/01-identificacion-ipmi.pcap
+sudo msfdb init
+msfconsole
+# C31–C32: configuración y ejecución de la comprobación específica autorizada de IPMI.
+# Resultado: material de autenticación recuperado y coincidencia de contraseña notificada.
+# Detalles operativos, credencial y hash reservados. Originales en Imágenes.zip.
+
+[P-11 | C33–C34 | Kali y consola SOL]
+# Se ejecutaron las consultas autenticadas IPMItool mc info y chassis status;
+# se abrió una sesión SOL. Identidad de gestión registrada en evidencia original.
+# No se transcribe la secuencia operativa de acceso que utiliza la credencial recuperada.
+# El sistema simulado solicitó autenticación; no hay evidencia de login convencional exitoso.
+
+[P-12 | C35–C38 | Interfaz de gestión y consola simulada]
+# Se observó el evento de reinicio de chasis, menú GRUB y arranque modificado autorizado.
+# Se reservan detalles operativos de elusión de autenticación. La evidencia original queda custodiada.
+# Dentro de la consola simulada:
+id
+whoami
+# Se comprobó el reto; mensaje Congratulations!; ruta de comprobación reservada.
+# No se acredita ejecución arbitraria como root real del contenedor ni del anfitrión.
+
+[CIERRE | C39–C40 | Kali]
+# Ctrl+C en terminal del script de despliegue; script informa eliminación.
+find evidencias -type f | sort
+sudo docker ps -a
+sudo docker images
+
+# Fases 13 y 14 no requeridas. No se generó TAR de entrega.
+# No constan hello-world, desconexión externa ni captura de configuración de VirtualBox.

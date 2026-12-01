@@ -1,0 +1,4 @@
+# Nmap 7.99 scan initiated Sat Nov 28 14:53:27 2026 as: /usr/lib/nmap/nmap -sU -p 623 -n -Pn --reason -oA evidencias/nmap/03-udp 172.17.0.2
+Host: 172.17.0.2 ()	Status: Up
+Host: 172.17.0.2 ()	Ports: 623/open/udp//asf-rmcp///
+# Nmap done at Sat Nov 28 14:53:27 2026 -- 1 IP address (1 host up) scanned in 0.27 seconds

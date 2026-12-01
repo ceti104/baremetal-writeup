@@ -1,0 +1,15 @@
+# Nmap 7.99 scan initiated Sat Nov 28 14:53:55 2026 as: /usr/lib/nmap/nmap -sU -p 623 -n -Pn --script ipmi-version -oA evidencias/nmap/04-ipmi-version 172.17.0.2
+Nmap scan report for 172.17.0.2
+Host is up (0.000052s latency).
+
+PORT    STATE SERVICE
+623/udp open  asf-rmcp
+| ipmi-version: 
+|   Version: 
+|     IPMI-2.0
+|   UserAuth: password, md5, md2, null
+|   PassAuth: auth_msg, auth_user, non_null_user
+|_  Level: 1.5, 2.0
+MAC Address: 6E:98:44:E9:1D:7C (Unknown)
+
+# Nmap done at Sat Nov 28 14:53:55 2026 -- 1 IP address (1 host up) scanned in 0.35 seconds

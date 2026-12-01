@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE nmaprun>
+<?xml-stylesheet href="file:///usr/share/nmap/nmap.xsl" type="text/xsl"?>
+<!-- Nmap 7.99 scan initiated Sat Nov 28 14:51:46 2026 as: /usr/lib/nmap/nmap -sV -p 80 -n -Pn -&#45;reason -oA evidencias/nmap/02-servicios-tcp 172.17.0.2 -->
+<nmaprun scanner="nmap" args="/usr/lib/nmap/nmap -sV -p 80 -n -Pn -&#45;reason -oA evidencias/nmap/02-servicios-tcp 172.17.0.2" start="1795895506" startstr="Sat Nov 28 14:51:46 2026" version="7.99" xmloutputversion="1.05">
+<scaninfo type="syn" protocol="tcp" numservices="1" services="80"/>
+<verbose level="0"/>
+<debugging level="0"/>
+<hosthint><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="172.17.0.2" addrtype="ipv4"/>
+<address addr="6E:98:44:E9:1D:7C" addrtype="mac"/>
+<hostnames>
+</hostnames>
+</hosthint>
+<host starttime="1795895506" endtime="1795895512"><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="172.17.0.2" addrtype="ipv4"/>
+<address addr="6E:98:44:E9:1D:7C" addrtype="mac"/>
+<hostnames>
+</hostnames>
+<ports><port protocol="tcp" portid="80"><state state="open" reason="syn-ack" reason_ttl="64"/><service name="http" product="SimpleHTTPServer" version="0.6" extrainfo="Python 3.11.2" method="probed" conf="10"><cpe>cpe:/a:python:simplehttpserver:0.6</cpe></service></port>
+</ports>
+<times srtt="22" rttvar="3756" to="100000"/>
+</host>
+<runstats><finished time="1795895512" timestr="Sat Nov 28 14:51:52 2026" summary="Nmap done at Sat Nov 28 14:51:52 2026; 1 IP address (1 host up) scanned in 6.49 seconds" elapsed="6.49" exit="success"/><hosts up="1" down="0" total="1"/>
+</runstats>
+</nmaprun>

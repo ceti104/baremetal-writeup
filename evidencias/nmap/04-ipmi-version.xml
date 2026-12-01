@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE nmaprun>
+<?xml-stylesheet href="file:///usr/share/nmap/nmap.xsl" type="text/xsl"?>
+<!-- Nmap 7.99 scan initiated Sat Nov 28 14:53:55 2026 as: /usr/lib/nmap/nmap -sU -p 623 -n -Pn -&#45;script ipmi-version -oA evidencias/nmap/04-ipmi-version 172.17.0.2 -->
+<nmaprun scanner="nmap" args="/usr/lib/nmap/nmap -sU -p 623 -n -Pn -&#45;script ipmi-version -oA evidencias/nmap/04-ipmi-version 172.17.0.2" start="1795895635" startstr="Sat Nov 28 14:53:55 2026" version="7.99" xmloutputversion="1.05">
+<scaninfo type="udp" protocol="udp" numservices="1" services="623"/>
+<verbose level="0"/>
+<debugging level="0"/>
+<hosthint><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="172.17.0.2" addrtype="ipv4"/>
+<address addr="6E:98:44:E9:1D:7C" addrtype="mac"/>
+<hostnames>
+</hostnames>
+</hosthint>
+<host starttime="1795895635" endtime="1795895635"><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="172.17.0.2" addrtype="ipv4"/>
+<address addr="6E:98:44:E9:1D:7C" addrtype="mac"/>
+<hostnames>
+</hostnames>
+<ports><port protocol="udp" portid="623"><state state="open" reason="udp-response" reason_ttl="64"/><service name="asf-rmcp" method="table" conf="3"/><script id="ipmi-version" output="&#xa;  Version: &#xa;    IPMI-2.0&#xa;  UserAuth: password, md5, md2, null&#xa;  PassAuth: auth_msg, auth_user, non_null_user&#xa;  Level: 1.5, 2.0"><table key="Version">
+<elem>IPMI-2.0</elem>
+</table>
+<table key="UserAuth">
+<elem>password</elem>
+<elem>md5</elem>
+<elem>md2</elem>
+<elem>null</elem>
+</table>
+<table key="PassAuth">
+<elem>auth_msg</elem>
+<elem>auth_user</elem>
+<elem>non_null_user</elem>
+</table>
+<table key="Level">
+<elem>1.5</elem>
+<elem>2.0</elem>
+</table>
+</script></port>
+</ports>
+<times srtt="52" rttvar="3813" to="100000"/>
+</host>
+<runstats><finished time="1795895635" timestr="Sat Nov 28 14:53:55 2026" summary="Nmap done at Sat Nov 28 14:53:55 2026; 1 IP address (1 host up) scanned in 0.35 seconds" elapsed="0.35" exit="success"/><hosts up="1" down="0" total="1"/>
+</runstats>
+</nmaprun>

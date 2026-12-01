@@ -1,0 +1,4 @@
+# Nmap 7.99 scan initiated Sat Nov 28 14:51:46 2026 as: /usr/lib/nmap/nmap -sV -p 80 -n -Pn --reason -oA evidencias/nmap/02-servicios-tcp 172.17.0.2
+Host: 172.17.0.2 ()	Status: Up
+Host: 172.17.0.2 ()	Ports: 80/open/tcp//http//SimpleHTTPServer 0.6 (Python 3.11.2)/
+# Nmap done at Sat Nov 28 14:51:52 2026 -- 1 IP address (1 host up) scanned in 6.49 seconds
